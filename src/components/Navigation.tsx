@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 
 export default function Navigation() {
@@ -9,8 +10,19 @@ export default function Navigation() {
       setIsScrolled(window.scrollY > 50);
     };
 
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const navLinks = [
@@ -27,25 +39,41 @@ export default function Navigation() {
   return (
     <nav className={`navigation ${isScrolled ? 'scrolled' : ''}`}>
       <div className="nav-container">
-        <a href="#" className="nav-logo">Portfolio</a>
+
+        <a
+          href="#"
+          className="nav-logo"
+          onClick={handleLinkClick}
+        >
+          Portfolio
+        </a>
 
         <button
+          type="button"
           className="mobile-menu-toggle"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
+          onClick={() => setIsMobileMenuOpen(prev => !prev)}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="primary-navigation"
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
 
-        <ul className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+        <ul
+          id="primary-navigation"
+          className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}
+        >
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} onClick={handleLinkClick}>{link.label}</a>
+              <a href={link.href} onClick={handleLinkClick}>
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>
+
       </div>
     </nav>
   );
