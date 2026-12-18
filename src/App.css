@@ -674,12 +674,18 @@ img {
     transform: translateX(0);
     visibility: visible;
   }
-
+  .nav-links a {
+  display: block;
+  padding: 0.6rem 0;
+  font-size: 1.05rem;
+  }
+/*
   .nav-links a {
     display: block;
     font-size: 17px;
     padding: 8px 0;
   }
+  */
 
   /* Hero */
   .hero-section {
