@@ -1,4 +1,4 @@
-:root {
+/*:root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
@@ -30,4 +30,75 @@ body {
 
 #root {
   width: 100%;
+}
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+
+  --primary: #13B8A6;
+  --primary-hover: #42DCC8;
+  --primary-dark: #087E75;
+  --primary-light: #DDF7F2;
+
+  --navy: #071B2C;
+  --navy-light: #102D43;
+  --navy-card: #10283A;
+
+  --background: #F3F7FA;
+  --surface: #FFFFFF;
+
+  --text: #172B40;
+  --muted: #526779;
+  --border: #DCE7ED;
+
+  --shadow: 0 12px 32px rgba(7, 27, 44, 0.09);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color: var(--text);
+  background: var(--background);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--background);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--navy);
 }
